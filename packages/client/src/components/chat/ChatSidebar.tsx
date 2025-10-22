@@ -66,12 +66,16 @@ function ChatSidebar({
 
       return (
          <div className="mb-4">
-            {!isCollapsed && (
-               <h3 className="text-xs font-semibold text-sidebar-foreground/50 uppercase tracking-wider px-3 mb-2">
-                  {title}
-               </h3>
-            )}
-            <div className="flex flex-col gap-1">
+            <h3
+               className={`text-xs font-semibold text-sidebar-foreground/50 uppercase tracking-wider px-3 mb-3  ${
+                  isCollapsed && ' hidden'
+               }`}
+            >
+               {title}
+            </h3>
+            <div
+               className={`flex flex-col ${isCollapsed ? 'gap-2' : 'gap-1'} `}
+            >
                {items.map((conversation) => (
                   <button
                      key={conversation.id}
@@ -83,14 +87,16 @@ function ChatSidebar({
                      }`}
                   >
                      <div className="flex items-center gap-3">
-                        <FaComment className="size-3.5 shrink-0 opacity-60" />
-                        {!isCollapsed && (
-                           <div className="flex-1 min-w-0">
-                              <p className="text-sm truncate">
-                                 {conversation.title}
-                              </p>
-                           </div>
-                        )}
+                        <FaComment className="size-4 shrink-0 opacity-60" />
+                        <div
+                           className={`flex-1 min-w-0  ${
+                              isCollapsed && 'hidden'
+                           }`}
+                        >
+                           <p className="text-sm truncate">
+                              {conversation.title}
+                           </p>
+                        </div>
                      </div>
                   </button>
                ))}
@@ -101,11 +107,11 @@ function ChatSidebar({
 
    return (
       <aside
-         className={`flex flex-col min-h-screen bg-sidebar fixed left-0 border-r border-sidebar-border shrink-0 transition-all duration-300 ${isCollapsed ? 'w-16' : 'w-64'}`}
+         className={`flex flex-col min-h-screen bg-sidebar fixed left-0 border-r border-sidebar-border shrink-0  ${isCollapsed ? 'w-16' : 'w-64'}`}
       >
          {/* Header */}
          <div
-            className={`p-3 flex items-center ${isCollapsed ? 'flex-col space-y-2' : 'justify-between'} border-b border-sidebar-border`}
+            className={`p-3 border-b border-sidebar-border flex ${isCollapsed ? 'flex-col space-y-2' : 'items-center justify-between'}`}
          >
             <Button
                onClick={onToggleCollapse}
@@ -114,24 +120,17 @@ function ChatSidebar({
             >
                {isCollapsed ? (
                   <>
-                     <FaAngleRight className="size-5" />
+                     <FaAngleRight className="size-5 transition-transform duration-300" />
                   </>
                ) : (
                   <>
-                     <FaAngleLeft className="size-5" />
+                     <FaAngleLeft className="size-5 transition-transform duration-300" />
                   </>
                )}
             </Button>
-            {isCollapsed ? (
-               <Button
-                  onClick={onNewConversation}
-                  className="w-10 h-10 p-0 justify-center hover:bg-sidebar-accent/60 transition-colors"
-                  variant="ghost"
-                  size="icon"
-               >
-                  <FaPlus className="size-4" />
-               </Button>
-            ) : (
+            <div
+               className={`transition-all duration-500 ease-in-out overflow-hidden`}
+            >
                <Button
                   onClick={onNewConversation}
                   className="w-fit justify-start gap-3 h-10 text-sm font-medium hover:bg-sidebar-accent/60 transition-colors"
@@ -139,7 +138,7 @@ function ChatSidebar({
                >
                   <FaPlus className="size-4" />
                </Button>
-            )}
+            </div>
          </div>
 
          {/* Navigation Section */}
@@ -147,21 +146,25 @@ function ChatSidebar({
             <nav className="flex flex-col gap-1">
                <button className="flex items-center gap-3 px-3 py-2.5 text-sm text-sidebar-foreground hover:bg-sidebar-accent/60 rounded-lg transition-colors">
                   <FaSearch className="size-4 opacity-70" />
-                  {!isCollapsed && <span>Search chats</span>}
+                  <span className={` ${isCollapsed && 'hidden'}`}>
+                     Search chats
+                  </span>
                </button>
                <button className="flex items-center gap-3 px-3 py-2.5 text-sm text-sidebar-foreground hover:bg-sidebar-accent/60 rounded-lg transition-colors">
                   <FaBook className="size-4 opacity-70" />
-                  {!isCollapsed && <span>Library</span>}
+                  <span className={` ${isCollapsed && 'hidden'}`}>Library</span>
                </button>
                <button className="flex items-center gap-3 px-3 py-2.5 text-sm text-sidebar-foreground hover:bg-sidebar-accent/60 rounded-lg transition-colors">
                   <FaFolder className="size-4 opacity-70" />
-                  {!isCollapsed && <span>Projects</span>}
+                  <span className={`  ${isCollapsed && 'hidden'}`}>
+                     Projects
+                  </span>
                </button>
             </nav>
          </div>
 
          {/* Conversation List */}
-         <div className="flex-1 overflow-y-auto p-3">
+         <div className="flex-1 overflow-y-auto p-3 pt-5">
             {conversations.length === 0 && !isCollapsed ? (
                <div className="flex flex-col items-center justify-center h-full text-sidebar-foreground/40 text-sm p-4 text-center">
                   <FaComment className="size-8 mb-3 opacity-40" />
