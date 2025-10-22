@@ -1,12 +1,8 @@
 import './App.css';
-import ChatBot from './components/chat/ChatBot';
+import ChatBotWithHistory from './components/chat/ChatBotWithHistory';
 
 function App() {
-   return (
-      <div className="flex justify-center items-center min-h-screen">
-         <ChatBot />
-      </div>
-   );
+   return <ChatBotWithHistory />;
 }
 
 export default App;

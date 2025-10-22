@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect, useCallback } from 'react';
 import Typingindicator from './Typingindicator';
 import ChatMessages, { type Message } from './ChatMessages';
 import ChatInput, { type ChatFormData } from './ChatInput';
@@ -16,13 +16,37 @@ type ChatResponse = {
    message: string;
 };
 
-const ChatBot = () => {
-   const [messages, setMessages] = useState<Message[]>([]);
+type Props = {
+   conversationId?: string;
+   initialMessages?: Message[];
+   onMessagesChange?: (messages: Message[]) => void;
+};
+
+const ChatBot = ({
+   conversationId: propConversationId,
+   initialMessages = [],
+   onMessagesChange,
+}: Props = {}) => {
+   const [messages, setMessages] = useState<Message[]>(initialMessages);
    const [isBotTyping, setBotTyping] = useState(false);
    const [error, setError] = useState('');
-   const conversationId = useRef(crypto.randomUUID());
+   const conversationId = useRef(propConversationId || crypto.randomUUID());
 
-   const onSubmit = async ({ prompt }: ChatFormData) => {
+   // Update conversation ID if prop changes
+   useEffect(() => {
+      if (propConversationId) {
+         conversationId.current = propConversationId;
+      }
+   }, [propConversationId]);
+
+   // Notify parent when messages change
+   useEffect(() => {
+      if (onMessagesChange) {
+         onMessagesChange(messages);
+      }
+   }, [messages, onMessagesChange]);
+
+   const onSubmit = useCallback(async ({ prompt }: ChatFormData) => {
       try {
          setMessages((prev) => [...prev, { content: prompt, role: 'user' }]);
          setBotTyping(true);
@@ -45,7 +69,7 @@ const ChatBot = () => {
       } finally {
          setBotTyping(false);
       }
-   };
+   }, []);
 
    return (
       <div className="flex flex-col justify-center items-center bg-background text-foreground p-10 overflow-auto">
